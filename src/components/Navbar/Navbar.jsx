@@ -3,7 +3,7 @@ import { navigationItems } from "../../data/navigation";
 
 const Navbar = () => {
   return (
-    <nav className="fixed top-0 left-0 z-50 w-full border-b border-white/10 bg-[#030014]/80 backdrop-blur-md">
+    <nav className="absolute top-0 left-0 z-50 w-full border-b border-white/10 bg-transparent">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
 
         {/* Logo */}

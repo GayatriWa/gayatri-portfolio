@@ -6,17 +6,19 @@ const Home = () => {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden bg-[#030014]"
+      className="relative min-h-screen overflow-hidden"
     >
-      {/* Background Glow */}
-      <div className="absolute left-0 top-1/4 h-96 w-96 rounded-full bg-purple-600/20 blur-[120px]" />
+      {/* Background Image */}
+      <img
+        src={heroImage}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
 
-      <div className="absolute right-0 top-1/3 h-96 w-96 rounded-full bg-blue-600/20 blur-[120px]" />
-
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-10 px-6 pt-24 pb-12 lg:grid-cols-2">
-
-        {/* Left Content */}
-        <div className="z-10">
+      {/* Content */}
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-6 pt-20">
+        <div className="w-full lg:w-[52%]">
 
           <p className="text-2xl font-medium text-purple-400">
             {homeData.greeting}
@@ -32,11 +34,12 @@ const Home = () => {
             {homeData.role}
           </h2>
 
-          {/* Technologies */}
           <div className="mt-8 flex flex-wrap items-center gap-4 text-xl">
             {homeData.technologies.map((technology, index) => (
-              <div key={technology} className="flex items-center gap-4">
-
+              <div
+                key={technology}
+                className="flex items-center gap-4"
+              >
                 <span
                   className={
                     index === 0
@@ -50,19 +53,18 @@ const Home = () => {
                 </span>
 
                 {index < homeData.technologies.length - 1 && (
-                  <span className="text-gray-400">•</span>
+                  <span className="text-gray-400">
+                    •
+                  </span>
                 )}
-
               </div>
             ))}
           </div>
 
-          {/* Description */}
           <p className="mt-7 max-w-xl text-lg leading-8 text-gray-300">
             {homeData.description}
           </p>
 
-          {/* Buttons */}
           <div className="mt-9 flex flex-wrap gap-4">
             {homeData.buttons.map((button) => (
               <Button
@@ -75,20 +77,6 @@ const Home = () => {
           </div>
 
         </div>
-
-        {/* Right Image */}
-        <div className="relative flex justify-center lg:justify-end">
-
-          <div className="absolute h-96 w-96 rounded-full bg-blue-600/20 blur-[100px]" />
-
-          <img
-            src={heroImage}
-            alt="Developer working on a laptop"
-            className="relative z-10 w-full max-w-xl object-contain"
-          />
-
-        </div>
-
       </div>
     </section>
   );
